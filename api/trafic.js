@@ -72,7 +72,7 @@ module.exports = async (req, res) => {
     // Supprimer les doublons
     const uniques = [
       ...new Map(
-        incidents.map(d => [d.id, d])
+                incidents.map(d => [d.message.toLowerCase(), d])
       ).values()
     ];
 
