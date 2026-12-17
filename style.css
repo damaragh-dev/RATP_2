@@ -1,0 +1,311 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #252525;
+  font-family: Arial, Helvetica, sans-serif;
+  padding: 35px;
+}
+
+.boards {
+  width: min(100%, 1100px);
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 65px;
+}
+
+.board {
+  width: 100%;
+  background: #080808;
+  border: 3px solid #2585a9;
+  color: #fff;
+}
+
+.header {
+  min-height: 105px;
+  background: #f5f4ed;
+  color: #155071;
+  border-bottom: 5px solid #2585a9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 35px;
+  gap: 15px;
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.metro-logo {
+  width: 65px;
+  height: 65px;
+  border: 4px solid #155071;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 47px;
+  font-weight: 400;
+  flex-shrink: 0;
+}
+
+.line-logo {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  background: #2189ac;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 49px;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.header h1 {
+  font-size: clamp(20px, 3vw, 36px);
+  font-weight: 700;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+
+.clock {
+  color: #171717;
+  font-size: clamp(27px, 3.5vw, 44px);
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.departures {
+  min-height: 245px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 30px 15px;
+}
+
+.departure {
+  min-height: 165px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.departure + .departure {
+  border-left: 2px solid #d5d5d5;
+}
+
+.departure h2 {
+  font-size: clamp(19px, 2.2vw, 27px);
+  color: #f5f5f5;
+}
+
+.departure sup {
+  font-size: 60%;
+}
+
+.time-value {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+}
+
+.time-value strong {
+  color: #f1cf79;
+  font-size: clamp(75px, 10vw, 115px);
+  line-height: 1;
+  font-weight: 700;
+}
+
+.time-value span {
+  color: #fff;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.traffic {
+  background: #f5f4ed;
+  color: #171717;
+  border-top: 5px solid #2585a9;
+  padding: 12px 28px 17px;
+}
+
+.traffic > h2 {
+  font-size: 24px;
+  margin-bottom: 15px;
+}
+
+.traffic-content {
+  display: grid;
+  grid-template-columns: 30% 70%;
+  align-items: center;
+}
+
+.traffic-status {
+  min-height: 65px;
+  padding-right: 20px;
+  border-right: 2px solid #777;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+
+.traffic-status strong {
+  font-size: 18px;
+}
+
+.line-icons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.line-icons span {
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.line-icons .rer {
+  border: 2px solid #28617d;
+  border-radius: 5px;
+  color: #28617d;
+  font-size: 10px;
+}
+
+.line-icons .line-a {
+  background: #d84c50;
+  color: white;
+  border-radius: 5px;
+}
+
+.line-icons .line-m {
+  border: 2px solid #28617d;
+  color: #28617d;
+}
+
+.line-icons .line-1 {
+  background: #f3c96b;
+  color: #171717;
+}
+
+.line-icons .line-6 {
+  background: #58b58c;
+  color: white;
+}
+
+.line-icons .line-5 {
+  background: #e87949;
+  color: white;
+}
+
+.line-icons .line-7 {
+  background: #d9919a;
+  color: #171717;
+}
+
+.traffic-message {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 5px 25px;
+}
+
+.info-icon {
+  width: 31px;
+  height: 31px;
+  min-width: 31px;
+  border: 3px solid #cf6666;
+  color: #cf6666;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.traffic-message p {
+  font-size: clamp(15px, 1.8vw, 21px);
+  line-height: 1.4;
+  font-weight: bold;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 12px;
+  }
+
+  .boards {
+    gap: 30px;
+  }
+
+  .header {
+    min-height: 80px;
+    padding: 10px;
+  }
+
+  .identity {
+    gap: 8px;
+  }
+
+  .metro-logo,
+  .line-logo {
+    width: 43px;
+    height: 43px;
+    font-size: 31px;
+  }
+
+  .header h1 {
+    font-size: 18px;
+  }
+
+  .departures {
+    min-height: 190px;
+    padding: 15px 5px;
+  }
+
+  .departure {
+    min-height: 145px;
+  }
+
+  .time-value strong {
+    font-size: 70px;
+  }
+
+  .traffic {
+    padding: 10px;
+  }
+
+  .traffic-content {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .traffic-status {
+    border-right: none;
+    border-bottom: 1px solid #aaa;
+    padding: 0 0 10px;
+  }
+
+  .traffic-message {
+    padding: 5px 0;
+  }
+}

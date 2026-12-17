@@ -1,21 +1,14 @@
 {
-  "name": "ratp_2",
+  "name": "metro-ligne-2",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Affichage temps reel metro ligne 2",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.js",
+    "dev": "node --watch server.js"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/damaragh-dev/RATP_2.git"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "bugs": {
-    "url": "https://github.com/damaragh-dev/RATP_2/issues"
-  },
-  "homepage": "https://github.com/damaragh-dev/RATP_2#readme"
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "express": "^4.22.3"
+  }
 }

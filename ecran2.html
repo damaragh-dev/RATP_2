@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Métro Paris - Ligne 2</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="boards">
+    <section class="board" id="board-nation">
+
+      <header class="header">
+        <div class="identity">
+          <div class="metro-logo">M</div>
+          <div class="line-logo">2</div>
+          <h1>NATION</h1>
+        </div>
+        <time class="clock">--:--</time>
+      </header>
+
+      <div class="departures">
+        <div class="departure">
+          <h2>1<sup>er</sup> métro</h2>
+          <div class="time-value">
+            <strong id="nation-first">--</strong>
+            <span>min</span>
+          </div>
+        </div>
+
+        <div class="departure">
+          <h2>2<sup>e</sup> métro</h2>
+          <div class="time-value">
+            <strong id="nation-second">--</strong>
+            <span>min</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="traffic">
+        <h2>Trafic actuel</h2>
+        <div id="nation-status"></div>
+        <div id="nation-message"></div>
+        <div class="traffic-content">
+          <div class="traffic-status">
+            <strong id="nation-status">État du trafic</strong>
+            <div class="line-icons">
+              <span class="line-m">M</span>
+              <span class="line-5">5</span>
+              <span class="line-7">7</span>
+            </div>
+          </div>
+          <div class="traffic-message">
+            <span class="info-icon">i</span>
+            <p id="nation-message">
+              Chargement des informations trafic...
+            </p>
+          </div>
+        </div>
+      </section>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
