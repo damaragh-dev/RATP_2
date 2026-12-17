@@ -1,8 +1,8 @@
 // api/trafic.js
-// API des perturbations de la ligne 4
+//  API des perturbations de la ligne 2
 
 const URL_PRIM =
-  "https://prim.iledefrance-mobilites.fr/marketplace/v2/navitia/line_reports/lines/line%3AIDFM%3AC01374/line_reports?count=100";
+  "https://prim.iledefrance-mobilites.fr/marketplace/v2/navitia/line_reports/lines/line%3AIDFM%3AC01372/line_reports?count=100";
 
 // Nettoyer les messages HTML
 function nettoyerTexte(texte = "") {
@@ -106,7 +106,7 @@ module.exports = async (req, res) => {
     const uniques = [...parMessage.values()];
 
     return res.status(200).json({
-      ligne: "4",
+      ligne: "2",
       circulation: uniques.filter(d => !d.accessibilite),
       accessibilite: uniques.filter(d => d.accessibilite),
       total: uniques.length
