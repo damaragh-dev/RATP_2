@@ -1,0 +1,122 @@
+/* Déclinaison claire du projet HETIC, inspirée de la signalétique francilienne.
+   À charger après style.css (et station.css pour l'écran 4).
+   Les couleurs des lignes et correspondances restent alimentées par PRIM. */
+:root {
+  --ligne: #003ca6;
+  --trace: #003ca6;
+  --trace: color-mix(in srgb, var(--ligne), #102c66 12%);
+  --fond: #ffffff;
+  --surface: #ffffff;
+  --texte: #152849;
+  --secondaire: #485c78;
+  --jaune: #f7d047;
+  --rouge: #b51f32;
+  --bordure: #d7dfe9;
+  --bleu-sortie: #143d87;
+  --service: #f0f3f6;
+  --ocre-texte: #795509;
+}
+body { background:var(--fond); color:var(--texte); }
+.entete { background:#fff; border-bottom-color:var(--trace); }
+.metro { color:#143d87; border-color:#143d87; }
+.numero { border-color:var(--ligne); }
+h1, .horloge .valeur { color:var(--texte); }
+.accent { background:#fff7d9; border-radius:calc(.5 * var(--u)); }
+.accent .valeur, .bloc:nth-child(3) .valeur { color:#123b82; }
+.plan, .plan-fenetre { background:#fff; }
+.progression { background:#dce4ef; }
+.pastille { border-color:rgba(15,35,65,.14); }
+.station.non-desservie .nom { color:var(--rouge); }
+#approche-info { color:#123b82; }
+.train-estime { background:#fff; box-shadow:0 0 0 calc(.15 * var(--s)) #fff; }
+.trafic { background:#edf4ff; border-top-color:var(--trace); }
+.trafic-titre { color:#123b82; }
+.trafic.alerte { background:#fff5da; border-top-color:#c49a2d; }
+.trafic.alerte .trafic-titre { color:var(--ocre-texte); }
+.trafic.perturbation-ligne { background:#fff0f1; border-top-color:var(--rouge); }
+.trafic.perturbation-ligne .trafic-titre,
+.trafic.perturbation-ligne .trafic-texte,
+.trafic.perturbation-ligne .trafic-page { color:var(--rouge); }
+.trafic.equipement { background:var(--service); border-top-color:#8795a7; }
+.trafic.equipement .trafic-titre { color:#43536a; }
+/* Navigation et pied de page sombres, indépendants du thème clair des écrans. */
+.navigation {
+  background:#101b32;
+  color:#f5f7fb;
+  border-top-color:#334966;
+  color-scheme:dark;
+}
+.onglets a { color:#d5e0ef; }
+.onglets a[aria-current="page"] {
+  color:#ffffff;
+  background:#264674;
+  box-shadow:inset 0 -2px #86b8ff;
+}
+.onglets a:hover { background:#213553; color:#ffffff; }
+.configuration label { color:#d5e0ef; }
+.configuration select {
+  border-color:#526b8d;
+  background:#213553;
+  color:#ffffff;
+}
+.configuration select option { background:#213553; color:#ffffff; }
+.configuration button { background:#245aaa; color:#ffffff; border-color:#6e9de2; }
+.configuration button:hover:not(:disabled) { background:#306bc1; }
+.configuration button:disabled,.configuration select:disabled { opacity:.65; }
+#etat-navigation:not(:empty) { color:#f7d047; }
+footer { background:#0b1528; color:#c7d4e7; border-top:1px solid #293d59; }
+.station-entete .sens-station .valeur { color:#123b82; }
+.station-contenu { background:#fff; }
+.panneau .titre-panneau { color:#152849; }
+.panneau-sorties .titre-panneau { color:var(--bleu-sortie); }
+.sortie { background:#f3f7fd; border-color:#cddced; border-left-color:var(--bleu-sortie); }
+.sortie-numero { background:var(--bleu-sortie); color:white; }
+.depart-attente { color:#123b82; }
+.depart-attente.sans-horaire { color:var(--secondaire); }
+.etat-panneau.erreur { color:var(--ocre-texte); }
+.pagination-station button { background:#edf2f8; border-color:#c1d0df; color:#123b82; }
+.mode-correspondances button { background:#f0f3f8; border-color:#c8d4e4; color:#485c78; }
+.mode-correspondances button[aria-pressed="true"] { color:#fff; background:#123b82; }
+.sortie-accessibilite.disponible { color:#176c47; }
+.sortie-accessibilite.hors-service { color:var(--rouge); }
+
+/* Thème mixte : bandeau supérieur et trafic en bleu nuit.
+   Les zones de contenu (plan, correspondances et sorties) restent claires. */
+.entete {
+  --texte:#f5f7fb;
+  --secondaire:#c7d4e7;
+  --bordure:#334966;
+  --trace:#86b8ff;
+  background:#101b32;
+  color:var(--texte);
+  border-bottom-color:var(--trace);
+}
+.entete .metro { color:#86b8ff; border-color:#86b8ff; }
+.entete .numero { border-color:#86b8ff; }
+.entete h1, .entete .horloge .valeur,
+.station-entete .sens-station .valeur { color:#f5f7fb; }
+.entete .libelle { color:#c7d4e7; }
+.entete .accent { background:#213553; }
+.entete .accent .valeur, .entete .bloc:nth-child(3) .valeur { color:#f7d047; }
+
+/* Bandeau d'information : contraste conservé pour chaque état. */
+.trafic {
+  --texte:#f5f7fb;
+  --secondaire:#c7d4e7;
+  --bordure:#334966;
+  --rouge:#ff858e;
+  --jaune:#f7d047;
+  --trace:#86b8ff;
+  background:#15243d;
+  color:var(--texte);
+  border-top-color:var(--trace);
+}
+.trafic .trafic-titre { color:#86b8ff; }
+.trafic.alerte { background:#30281b; border-top-color:#f7d047; }
+.trafic.alerte .trafic-titre { color:#f7d047; }
+.trafic.equipement { background:#1b293e; border-top-color:#8d9fbb; }
+.trafic.equipement .trafic-titre { color:#e0e8f5; }
+.trafic.perturbation-ligne { background:#2e1b28; border-top-color:#ff858e; }
+.trafic.perturbation-ligne .trafic-titre,
+.trafic.perturbation-ligne .trafic-texte,
+.trafic.perturbation-ligne .trafic-page { color:#ff858e; }

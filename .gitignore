@@ -1,2 +1,19 @@
-node_modules/
+# Secrets
 .env
+.env.*
+!.env.example
+
+# Dépendances et build
+node_modules/
+dist/
+build/
+coverage/
+
+# Logs et temporaires
+*.log
+*.tmp
+*.bak
+
+# Système
+.DS_Store
+Thumbs.db

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Écran 3 – La ligne</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/theme-mixte.css">
+</head>
+<body data-ecran="3">
+  <main class="ecran">
+    <header class="entete">
+      <div class="identite">
+        <div class="metro"><span>M</span></div>
+        <div class="numero"><span id="numero">—</span></div>
+        <div class="destination">
+          <span class="libelle">Direction</span>
+          <h1 id="direction">Chargement…</h1>
+        </div>
+      </div>
+      <div class="bloc accent">
+        <span class="libelle">1<sup>er</sup> métro</span>
+        <strong class="valeur" id="premier">—</strong>
+      </div>
+      <div class="bloc">
+        <span class="libelle">2<sup>e</sup> métro</span>
+        <strong class="valeur" id="suivant">—</strong>
+      </div>
+      <div class="bloc horloge">
+        <span class="libelle">Heure</span>
+        <time class="valeur" id="heure">--:--</time>
+      </div>
+    </header>
+
+    <section class="plan" id="stations" aria-label="Plan de la ligne et correspondances">
+      <div class="plan-entete" id="plan-entete" hidden>
+        <div class="plan-titres">
+          <h2 id="titre-plan">Stations jusqu'au terminus</h2>
+          <p id="durees-info" hidden></p>
+        </div>
+        <div class="progression" id="progression-plan" aria-hidden="true" hidden>
+          <span id="progression-curseur"></span>
+        </div>
+      </div>
+      <div class="plan-fenetre" id="plan-fenetre" aria-label="Plan de la ligne">
+        <ol class="ligne" id="ligne" aria-label="Arrêts dans l'ordre de circulation"></ol>
+      </div>
+      <div class="plan-legende" id="plan-legende" hidden>
+        <span class="legende-ralenti" id="legende-ralenti" hidden><i></i> Trafic perturbé</span>
+        <span class="legende-interrompu" id="legende-interrompu" hidden><i></i> Interruption</span>
+        <span class="legende-fermee" id="legende-fermee" hidden><i></i> Station non desservie</span>
+        <span id="position-info" hidden>Position du métro estimée</span>
+        <span id="approche-info" hidden></span>
+      </div>
+      <p class="plan-vide" id="plan-vide" hidden>Plan momentanément indisponible</p>
+    </section>
+
+    <section class="trafic" id="trafic" aria-label="Informations trafic">
+      <h2 class="trafic-titre">
+        <svg class="icone trafic-normal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+        <svg class="icone trafic-alerte" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 2.5 18a2 2 0 0 0 1.8 3h15.4a2 2 0 0 0 1.8-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 4h.01"/></svg>
+        <span id="trafic-statut">Info trafic</span>
+      </h2>
+      <p class="trafic-texte" aria-live="polite"><span id="trafic-texte">Chargement…</span></p>
+      <span class="trafic-page" id="trafic-page" aria-hidden="true"></span>
+    </section>
+    <nav id="navigation" class="navigation" aria-label="Écrans et configuration">
+      <div class="onglets">
+        <a id="lien-plan" href="/" aria-current="page">Plan de la ligne</a>
+        <a id="lien-station" href="/ecran4">Station</a>
+      </div>
+      <form id="configuration" class="configuration">
+        <label for="choix-station">Station</label>
+        <select id="choix-station" name="station" disabled><option>Chargement…</option></select>
+        <label for="choix-direction">Direction</label>
+        <select id="choix-direction" name="direction" disabled><option>Chargement…</option></select>
+        <button id="appliquer" type="submit" disabled>Appliquer</button>
+        <span id="etat-navigation" role="status"></span>
+      </form>
+    </nav>
+    <footer>Projet étudiant HETIC, non affilié à la RATP ni à Île-de-France Mobilités</footer>
+  </main>
+  <script src="/commun.js"></script>
+  <script src="/script.js"></script>
+  <script src="/navigation.js"></script>
+</body>
+</html>

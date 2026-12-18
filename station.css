@@ -1,0 +1,270 @@
+/* Même palette, mêmes pastilles et même bandeau trafic que l'écran 3. */
+.station-entete {
+  grid-template-columns: minmax(0, 1fr) minmax(0, .35fr) minmax(0, .19fr);
+}
+.station-entete h1 {
+  font-size: calc(4.05 * var(--u));
+  line-height: 1.07;
+  overflow-wrap: normal;
+}
+.sens-station .valeur {
+  font-size: calc(2.4 * var(--u));
+  line-height: 1.1;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.station-contenu {
+  flex: 1 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.4fr);
+  min-height: calc(28 * var(--u));
+  min-width: 0;
+  background: var(--surface);
+  padding: calc(1.7 * var(--u)) 2.4vw;
+  gap: calc(2 * var(--u));
+}
+.panneau {
+  --s: calc(1.32 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  min-height: 100%;
+  gap: calc(1.35 * var(--u));
+}
+.panneau-sorties {
+  padding-left: calc(2 * var(--u));
+  border-left: calc(.12 * var(--u)) solid var(--bordure);
+}
+.titre-panneau {
+  display: flex;
+  align-items: center;
+  gap: calc(.65 * var(--u));
+  font-size: calc(2.55 * var(--u));
+  line-height: 1.12;
+  font-weight: 800;
+  padding-bottom: calc(.45 * var(--u));
+  color: var(--texte);
+}
+.icone-panneau {
+  flex: 0 0 auto;
+  width: calc(2.85 * var(--u));
+  height: calc(2.85 * var(--u));
+  color: var(--trace);
+}
+.contenu-panneau { flex: 1 1 auto; min-width: 0; }
+#correspondances-liste {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: calc(1.05 * var(--u));
+}
+.groupe-mode {
+  display: grid;
+  grid-template-columns: calc(8.8 * var(--u)) minmax(0,1fr);
+  align-items: center;
+  min-width: 0;
+  gap: calc(.65 * var(--u));
+  min-height: calc(3.5 * var(--u));
+}
+.groupe-mode h3 {
+  color: var(--secondaire);
+  font-size: calc(1.65 * var(--u));
+  line-height: 1.1;
+  font-weight: 700;
+}
+.groupe-mode .groupe-transports {
+  justify-content: flex-start;
+  gap: calc(.38 * var(--u));
+}
+.sorties-liste {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  align-content: start;
+  gap: calc(.8 * var(--u));
+  list-style: none;
+}
+.sortie {
+  display: flex;
+  align-items: center;
+  gap: calc(.8 * var(--u));
+  min-width: 0;
+  min-height: calc(6.7 * var(--u));
+  padding: calc(.85 * var(--u));
+  background: #080b11;
+  border: 1px solid var(--bordure);
+  border-left: calc(.25 * var(--u)) solid var(--trace);
+  border-radius: calc(.35 * var(--u));
+}
+.sortie-numero {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  flex: 0 0 auto;
+  width: calc(3.1 * var(--u));
+  height: calc(3.1 * var(--u));
+  border-radius: calc(.25 * var(--u));
+  background: #214479;
+  color: #fff;
+  font-weight: 800;
+  font-size: calc(2.05 * var(--u));
+  line-height: 1;
+}
+.sortie-numero.longue { font-size: calc(1.35 * var(--u)); }
+.sortie-numero > span { transform: translateY(-.035em); }
+.sortie-nom {
+  min-width: 0;
+  font-size: calc(1.7 * var(--u));
+  line-height: 1.16;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.etat-panneau {
+  color: var(--secondaire);
+  font-size: calc(1.95 * var(--u));
+  line-height: 1.25;
+  padding-block: calc(1 * var(--u));
+}
+.etat-panneau.erreur { color: var(--jaune); }
+.pagination-station {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: calc(.7 * var(--u));
+  margin-top: auto;
+  color: var(--secondaire);
+  font-size: calc(1.2 * var(--u));
+  font-weight: 700;
+}
+.pagination-station button {
+  display: grid;
+  place-items: center;
+  min-width: calc(2.1 * var(--u));
+  min-height: calc(2.1 * var(--u));
+  border: 1px solid var(--bordure);
+  border-radius: calc(.25 * var(--u));
+  background: #1b2533;
+  color: var(--texte);
+  font: inherit;
+  font-size: calc(1.8 * var(--u));
+  line-height: 1;
+  cursor: pointer;
+}
+@media (max-aspect-ratio: 5/4) {
+  .station-entete { grid-template-columns: minmax(0,1fr) minmax(0,.35fr); }
+  .station-entete .identite { grid-column: 1 / -1; }
+  .station-entete .sens-station { border-left: none; }
+  .station-contenu { grid-template-columns: 1fr; gap: calc(2 * var(--u)); }
+  .panneau-sorties { padding: calc(1.5 * var(--u)) 0 0; border-left: none; border-top: 1px solid var(--bordure); }
+  .groupe-mode { grid-template-columns: calc(12 * var(--u)) minmax(0,1fr); }
+}
+@media (max-width: 520px) {
+  .sorties-liste { grid-template-columns: 1fr; }
+}
+.station-entete .horloge .valeur { color: var(--texte); }
+.groupe-mode h3 { overflow-wrap: anywhere; }
+
+/* V8 : une vue alternée des départs, sans dédoubler toutes les correspondances. */
+.station-contenu { gap: calc(1.2 * var(--u)) calc(2 * var(--u)); }
+.panneau { gap: calc(.75 * var(--u)); min-height: 0; }
+.mode-correspondances {
+  display: flex;
+  gap: calc(.5 * var(--u));
+  align-items: center;
+}
+.mode-correspondances button {
+  background: #1b2533;
+  color: var(--secondaire);
+  border: 1px solid var(--bordure);
+  font: inherit;
+  font-size: calc(1.1 * var(--u));
+  font-weight: 650;
+  cursor: pointer;
+  padding: .35em .8em;
+  border-radius: .3em;
+}
+.mode-correspondances button[aria-pressed="true"] { color: white; background: #254479; border-color: var(--trace); }
+.mode-correspondances button:focus-visible { outline: 2px solid var(--jaune); }
+.vue-correspondances { flex: 1; display: flex; flex-direction: column; min-width: 0; gap: calc(.7 * var(--u)); }
+.departs-liste { display: flex; flex-direction: column; gap: calc(.38 * var(--u)); }
+.depart-correspondance {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr) auto;
+  align-items: center;
+  gap: calc(.65 * var(--u));
+  min-height: calc(3.35 * var(--u));
+  padding: calc(.25 * var(--u)) 0;
+  border-bottom: 1px solid var(--bordure);
+}
+.depart-destination { font-size: calc(1.42 * var(--u)); line-height: 1.12; font-weight: 650; overflow-wrap: anywhere; }
+.depart-attente { font-size: calc(1.8 * var(--u)); color: var(--jaune); font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sortie { min-height: calc(5.2 * var(--u)); }
+/* V9 — correspondances et horaires visibles ensemble ; pas de vue masquée. */
+.station-contenu { grid-template-columns: minmax(0,1.05fr) minmax(0,1.2fr); }
+.sous-titre-panneau { color:var(--secondaire); font-size:calc(1.24 * var(--u)); font-weight:650; line-height:1.2; }
+.depart-details, .sortie-details { display:flex; flex-direction:column; gap:calc(.23 * var(--u)); min-width:0; }
+.depart-source { color:var(--secondaire); font-size:calc(1.03 * var(--u)); font-weight:650; }
+.depart-attente.sans-horaire { color:var(--secondaire); }
+.depart-destination { font-size:calc(1.58 * var(--u)); }
+.depart-attente { font-size:calc(2.0 * var(--u)); }
+.sortie { min-height:calc(5.35 * var(--u)); }
+.sortie-nom { display:block; font-size:calc(1.58 * var(--u)); }
+.sortie-accessibilite { font-size:calc(1.02 * var(--u)); font-weight:700; color:var(--secondaire); line-height:1.2; }
+.sortie-accessibilite.disponible {color:#85d9b1;}
+.sortie-accessibilite.hors-service {color:var(--rouge);}
+.sortie-description { font-size:calc(1.02 * var(--u)); color:var(--secondaire); overflow-wrap:anywhere; }
+@media (max-aspect-ratio: 5/4) { .station-contenu {grid-template-columns:1fr;} }
+
+
+/* Sorties : pictogramme lisible, à droite du nom.
+   L'état est signalé par une couleur ET un signe graphique. */
+.sortie-details { flex:1 1 auto; min-width:0; }
+.sortie .sortie-accessibilite {
+  display:grid;
+  place-items:center;
+  position:relative;
+  flex:0 0 auto;
+  width:calc(3.05 * var(--u));
+  height:calc(3.05 * var(--u));
+  min-width:34px;
+  min-height:34px;
+  margin-left:auto;
+  color:#52637b;
+  background:#e8eef5;
+  border:1px solid #c5d0df;
+  border-radius:calc(.35 * var(--u));
+}
+.sortie .sortie-accessibilite.disponible {
+  color:#176c47;
+  background:#e4f4eb;
+  border-color:#a8d1b9;
+}
+.sortie .sortie-accessibilite.hors-service {
+  color:#b51f32;
+  background:#fce8ea;
+  border-color:#e8b8bf;
+}
+.sortie-picto { width:76%; height:76%; display:block; }
+.sortie-picto svg { display:block; width:100%; height:100%; }
+.sortie-picto-etat {
+  position:absolute;
+  right:calc(-.18 * var(--u));
+  bottom:calc(-.18 * var(--u));
+  width:calc(1.13 * var(--u));
+  height:calc(1.13 * var(--u));
+  min-width:16px;
+  min-height:16px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  font-family:Arial,sans-serif;
+  font-size:clamp(11px,calc(.79 * var(--u)),20px);
+  font-weight:800;
+  line-height:1;
+  background:#52637b;
+  color:#fff;
+  border:1px solid #fff;
+}
+.sortie-accessibilite.disponible .sortie-picto-etat { background:#176c47; }
+.sortie-accessibilite.hors-service .sortie-picto-etat { background:#b51f32; }

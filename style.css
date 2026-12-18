@@ -1,311 +1,578 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+:root {
+  --ligne: #173b9f;
+  /* La couleur du tracé est éclaircie sur le fond sombre pour améliorer le contraste. */
+  --trace: #6ea7ef;
+  --trace: color-mix(in srgb, var(--ligne), #a1d5ff 64%);
+  --fond: #0b0d12;
+  --surface: #121721;
+  --texte: #f5f7fb;
+  --secondaire: #c4cfdf;
+  --jaune: #f5dd75;
+  --rouge: #ff777c;
+  --bordure: #324052;
+  --u: min(1vw, 1.7778vh);
 }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
 
 body {
-  background: #252525;
-  font-family: Arial, Helvetica, sans-serif;
-  padding: 35px;
+  min-height: 100vh;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--texte);
+  background: var(--fond);
 }
 
-.boards {
-  width: min(100%, 1100px);
-  margin: auto;
+.ecran {
+  min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
-  gap: 65px;
 }
 
-.board {
-  width: 100%;
-  background: #080808;
-  border: 3px solid #2585a9;
-  color: #fff;
+/* Bandeau d'identification. Les blocs rectangulaires reprennent la DA du sprint. */
+.entete {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, .95fr) minmax(0, .95fr) minmax(0, .78fr);
+  align-items: stretch;
+  min-height: calc(9.8 * var(--u));
+  padding: calc(1.35 * var(--u)) calc(2.4 * var(--u));
+  background: #080a0e;
+  border-bottom: calc(.25 * var(--u)) solid var(--trace);
 }
 
-.header {
-  min-height: 105px;
-  background: #f5f4ed;
-  color: #155071;
-  border-bottom: 5px solid #2585a9;
+.identite {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 12px 35px;
-  gap: 15px;
-}
-
-.identity {
-  display: flex;
-  align-items: center;
-  gap: 16px;
+  gap: calc(.9 * var(--u));
   min-width: 0;
+  padding-right: calc(1.5 * var(--u));
 }
 
-.metro-logo {
-  width: 65px;
-  height: 65px;
-  border: 4px solid #155071;
+.metro, .numero {
+  flex: 0 0 auto;
+  width: calc(5.8 * var(--u));
+  height: calc(5.8 * var(--u));
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 47px;
-  font-weight: 400;
-  flex-shrink: 0;
+  font-size: calc(3.9 * var(--u));
+  font-weight: 800;
+  line-height: 1;
+  text-align: center;
 }
+.metro { color: var(--trace); border: calc(.3 * var(--u)) solid var(--trace); }
+.numero { background: var(--ligne); color: var(--texte-ligne, #fff); border: calc(.12 * var(--u)) solid var(--trace); }
+.metro > span, .numero > span { display: block; transform: translateY(-.035em); }
 
-.line-logo {
-  width: 65px;
-  height: 65px;
-  border-radius: 50%;
-  background: #2189ac;
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 49px;
-  font-weight: bold;
-  flex-shrink: 0;
+.destination { min-width: 0; }
+.libelle {
+  display: block;
+  color: var(--secondaire);
+  font-size: calc(1.55 * var(--u));
+  font-weight: 600;
+  line-height: 1.2;
 }
-
-.header h1 {
-  font-size: clamp(20px, 3vw, 36px);
-  font-weight: 700;
-  text-transform: none;
+.libelle sup { font-size: .66em; vertical-align: super; }
+h1 {
+  margin-top: calc(.2 * var(--u));
+  font-size: calc(4.5 * var(--u));
+  font-weight: 800;
+  line-height: 1.03;
   overflow-wrap: anywhere;
 }
 
-.clock {
-  color: #171717;
-  font-size: clamp(27px, 3.5vw, 44px);
-  font-weight: bold;
+.bloc {
+  min-width: 0;
+  min-height: calc(7.5 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: calc(.4 * var(--u));
+  padding: calc(.65 * var(--u)) calc(.6 * var(--u));
+  border-left: calc(.12 * var(--u)) solid var(--bordure);
+}
+
+.valeur {
+  font-size: calc(4.4 * var(--u));
+  font-weight: 800;
+  line-height: 1.03;
+  letter-spacing: -.03em;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+.accent .valeur, .bloc:nth-child(3) .valeur { color: var(--jaune); }
+.horloge .valeur { font-size: calc(3.6 * var(--u)); }
+.icone { flex-shrink: 0; width: calc(2.15 * var(--u)); height: calc(2.15 * var(--u)); }
 
-.departures {
-  min-height: 245px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  padding: 30px 15px;
-}
-
-.departure {
-  min-height: 165px;
+/* Plan fixe jusqu'à 8 stations ; défilement horizontal uniquement au-delà. */
+.plan {
+  --zoom-plan: 1;
+  --s: calc(var(--u) * var(--zoom-plan));
+  --axe: 61%;
+  --pas-defilant: 10.75vw;
+  --marge-defilant: calc(.6 * var(--u));
+  --fin-defilant: calc(12 * var(--u));
+  flex: 1 0 auto;
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: center;
-  gap: 12px;
+  align-items: center;
+  gap: calc(.6 * var(--u));
+  min-height: calc(25 * var(--u));
+  min-width: 0;
+  padding: calc(1.0 * var(--u)) 10.5vw calc(1.2 * var(--u)) 3vw;
+  background: var(--surface);
 }
-
-.departure + .departure {
-  border-left: 2px solid #d5d5d5;
+.plan.defilant { padding-inline: 3vw; }
+.plan-vide {
+  margin: auto;
+  font-size: calc(2.2 * var(--u));
+  color: var(--secondaire);
 }
-
-.departure h2 {
-  font-size: clamp(19px, 2.2vw, 27px);
-  color: #f5f5f5;
-}
-
-.departure sup {
-  font-size: 60%;
-}
-
-.time-value {
+.plan-entete {
+  flex: 0 0 auto;
+  width: 100%;
   display: flex;
-  align-items: baseline;
-  gap: 7px;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(1.5 * var(--u));
+  min-height: calc(2.6 * var(--u));
 }
-
-.time-value strong {
-  color: #f1cf79;
-  font-size: clamp(75px, 10vw, 115px);
-  line-height: 1;
+.plan-entete h2 {
+  color: var(--secondaire);
+  font-size: calc(1.65 * var(--u));
   font-weight: 700;
 }
-
-.time-value span {
-  color: #fff;
-  font-size: 17px;
-  font-weight: bold;
+.progression {
+  position: relative;
+  width: calc(14 * var(--u));
+  height: calc(.36 * var(--u));
+  background: #283341;
+  border-radius: 999px;
+  overflow: hidden;
+  flex-shrink: 0;
 }
-
-.traffic {
-  background: #f5f4ed;
-  color: #171717;
-  border-top: 5px solid #2585a9;
-  padding: 12px 28px 17px;
+.progression > span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 35%;
+  border-radius: inherit;
+  background: var(--trace);
 }
-
-.traffic > h2 {
-  font-size: 24px;
-  margin-bottom: 15px;
+.plan-fenetre {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  flex: 1 0 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: calc(23 * var(--s));
 }
+.plan.defilant .plan-fenetre {
+  justify-content: flex-start;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.plan.defilant .plan-fenetre::-webkit-scrollbar { display: none; }
+.plan-fenetre:focus-visible { outline: 2px solid var(--jaune); outline-offset: -2px; }
 
-.traffic-content {
+.ligne {
+  position: relative;
   display: grid;
-  grid-template-columns: 30% 70%;
-  align-items: center;
+  grid-template-columns: repeat(var(--nb-stations, 1), minmax(0, 1fr));
+  align-items: stretch;
+  flex: 0 0 auto;
+  width: min(100%, calc(var(--nb-stations, 1) * 10.75vw));
+  min-height: calc(23 * var(--s));
+  list-style: none;
+}
+.plan.defilant .ligne {
+  display: flex;
+  width: max-content;
+  min-width: 100%;
+  padding-left: var(--marge-defilant);
+  padding-right: var(--fin-defilant);
+}
+/* Le trait relie les centres du premier et du dernier point. */
+.ligne:not(:empty)::before {
+  content: "";
+  position: absolute;
+  left: calc(50% / var(--nb-stations, 1));
+  right: calc(50% / var(--nb-stations, 1));
+  height: calc(.65 * var(--s));
+  top: var(--axe);
+  transform: translateY(-50%);
+  border-radius: 999px;
+  background: var(--trace);
+}
+.plan.defilant .ligne:not(:empty)::before {
+  left: calc(var(--marge-defilant) + var(--pas-defilant) / 2);
+  right: calc(var(--fin-defilant) + var(--pas-defilant) / 2);
+}
+.plan.defilant .station { flex: 0 0 var(--pas-defilant); }
+.station {
+  position: relative;
+  min-width: 0;
+  min-height: 100%;
+}
+.nom {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: calc(100% - var(--axe) + 1.7 * var(--s));
+  transform: rotate(-30deg);
+  transform-origin: left bottom;
+  white-space: nowrap;
+  font-size: calc(2.78 * var(--s) * var(--echelle-nom, 1));
+  font-weight: 720;
+  line-height: 1.05;
+  color: var(--texte);
+}
+.station.actuelle .nom {
+  bottom: calc(100% - var(--axe) + 1.95 * var(--s));
+  font-size: calc(3.05 * var(--s) * var(--echelle-nom, 1));
+  font-weight: 800;
 }
 
-.traffic-status {
-  min-height: 65px;
-  padding-right: 20px;
-  border-right: 2px solid #777;
+.rond {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: var(--axe);
+  transform: translate(-50%, -50%);
+  width: calc(2.3 * var(--s));
+  height: calc(2.3 * var(--s));
+  border-radius: 50%;
+  border: calc(.38 * var(--s)) solid var(--trace);
+  background: var(--surface);
+  display: grid;
+  place-items: center;
+}
+/* Retour au terminus rond, plus grand, avec un disque bleu intérieur. */
+.station.terminus .rond {
+  width: calc(3.0 * var(--s));
+  height: calc(3.0 * var(--s));
+}
+.station.terminus .rond::after {
+  content: "";
+  width: calc(1.2 * var(--s));
+  height: calc(1.2 * var(--s));
+  border-radius: 50%;
+  background: var(--trace);
+}
+/* Station actuelle : anneau bleu et disque intérieur jaune. */
+.station.actuelle .rond {
+  width: calc(3.5 * var(--s));
+  height: calc(3.5 * var(--s));
+  border-width: calc(.40 * var(--s));
+}
+.station.actuelle .rond::after {
+  content: "";
+  width: calc(1.8 * var(--s));
+  height: calc(1.8 * var(--s));
+  border-radius: 50%;
+  background: var(--jaune);
+}
+
+/* Correspondances directement sous le point de chaque arrêt. */
+.details-arret {
+  position: absolute;
+  top: calc(var(--axe) + 2.45 * var(--s));
+  left: 50%;
+  transform: translateX(-50%);
+  width: 96%;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 10px;
-}
-
-.traffic-status strong {
-  font-size: 18px;
-}
-
-.line-icons {
-  display: flex;
   align-items: center;
-  gap: 8px;
+  gap: calc(.55 * var(--s));
 }
-
-.line-icons span {
-  width: 27px;
-  height: 27px;
+.correspondances {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  gap: calc(.40 * var(--s));
+}
+.groupe-transports {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: calc(.26 * var(--s));
+  flex-wrap: wrap;
+  width: 100%;
+}
+.pastille {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  width: calc(2.55 * var(--s));
+  height: calc(2.55 * var(--s));
+  padding: 0;
   border-radius: 50%;
+  font-weight: 800;
+  line-height: 1;
+  background: var(--couleur-pastille, #e6eaf0);
+  color: var(--texte-pastille, #07111e);
+  font-size: calc(1.55 * var(--s));
+  border: 1px solid rgba(255,255,255,.15);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.pastille > span {
+  display: block;
+  line-height: 1;
+  transform: translateY(-.035em);
+}
+.pastille.longue { font-size: calc(1.05 * var(--s)); }
+.pastille.tres-longue { font-size: calc(.78 * var(--s)); }
+
+/* Les données Navitia peuvent renvoyer beaucoup de lignes. La zone garde
+   de la place sous le tracé pour plusieurs rangées. */
+.ligne { min-height: calc(27 * var(--s)); }
+.plan-fenetre { min-height: calc(27 * var(--s)); }
+.plan { --axe: 54%; }
+
+/* Information trafic : bandeau sombre, état normal et état perturbé bien distincts. */
+.trafic {
+  display: grid;
+  grid-template-columns: calc(12.5 * var(--u)) minmax(0, 1fr) calc(4.2 * var(--u));
+  align-items: center;
+  gap: calc(1.4 * var(--u));
+  padding: calc(1.05 * var(--u)) calc(2.4 * var(--u));
+  background: #0b1019;
+  border-top: calc(.19 * var(--u)) solid var(--trace);
+}
+.trafic.alerte {
+  background: #211d13;
+  border-top-color: var(--jaune);
+}
+.trafic-titre {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: calc(.6 * var(--u));
+  font-size: calc(2.0 * var(--u));
+  line-height: 1.1;
+  font-weight: 800;
+  color: var(--trace);
+}
+.trafic.alerte .trafic-titre { color: var(--jaune); }
+.trafic-alerte, .trafic.alerte .trafic-normal { display: none; }
+.trafic.alerte .trafic-alerte { display: block; }
+.trafic-texte {
+  font-size: calc(2.35 * var(--u));
+  line-height: 1.16;
+  font-weight: 700;
+  height: 3.48em;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  display: flex;
+  align-items: center;
+  border-left: calc(.1 * var(--u)) solid var(--bordure);
+  padding-left: calc(1.25 * var(--u));
+}
+.trafic-texte > span { display: block; width: 100%; }
+.trafic-page {
+  text-align: right;
+  font-size: calc(1.25 * var(--u));
+  color: var(--secondaire);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+footer {
+  padding: calc(.55 * var(--u));
+  text-align: center;
+  font-size: calc(1.0 * var(--u));
+  color: #aab5c6;
+  background: #080a0e;
+}
+
+@media (max-aspect-ratio: 5/4) {
+  :root { --u: min(1.25vw, 1.3vh); }
+  .entete { grid-template-columns: 1fr 1fr .85fr; }
+  .identite { grid-column: 1 / -1; padding-bottom: calc(1 * var(--u)); }
+  .entete > .bloc:nth-child(2) { border-left: none; }
+  .plan { min-height: calc(25 * var(--u)); padding-inline: 2vw 10vw; }
+  .plan { --zoom-plan: .84; }
+  .plan.defilant { padding-inline: 2vw; }
+  .trafic { grid-template-columns: calc(10.5 * var(--u)) minmax(0, 1fr) calc(3 * var(--u)); }
+}
+
+/* Navigation commune aux deux écrans. Le plan et la station restent
+   prioritaires ; les réglages sont regroupés sous le bandeau trafic. */
+.navigation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .55rem 1rem;
+  padding: .55rem 2.4vw;
+  border-top: 1px solid var(--bordure);
+  background: #10151e;
+  color: var(--texte);
+  font-size: clamp(13px, calc(.9 * var(--u)), 20px);
+}
+.onglets, .configuration {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  flex-wrap: wrap;
+}
+.onglets a {
+  text-decoration: none;
+  color: var(--secondaire);
+  border-radius: .3rem;
+  padding: .5em .8em;
+  font-weight: 650;
+}
+.onglets a[aria-current="page"] {
+  background: #233750;
+  color: #fff;
+  box-shadow: inset 0 -2px var(--trace);
+}
+.configuration label { color: var(--secondaire); font-weight: 600; }
+.configuration select, .configuration button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.3em;
+  border: 1px solid #53667c;
+  border-radius: .3rem;
+  padding: .35em .6em;
+  color: var(--texte);
+  background: #1b2533;
+  font: inherit;
+  font-weight: 650;
+  max-width: 22vw;
+}
+.configuration button { background: #244b85; border-color: #6ea7ef; cursor: pointer; }
+.configuration button:disabled, .configuration select:disabled { opacity: .7; cursor: not-allowed; }
+.navigation :focus-visible, .pagination-station :focus-visible { outline: 2px solid var(--jaune); outline-offset: 3px; }
+#etat-navigation:not(:empty) { color: var(--jaune); }
+@media (max-width: 700px) {
+  .navigation { justify-content: center; }
+  .configuration select { max-width: 45vw; }
+}
+
+/* V8 : temps de trajet et état des tronçons, sans déformer le tracé. */
+.plan { --axe: 51%; }
+.plan-legende {
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: bold;
-  font-size: 15px;
+  flex-wrap: wrap;
+  gap: calc(.6 * var(--s)) calc(1.3 * var(--s));
+  width: 100%;
+  color: var(--secondaire);
+  font-size: calc(1.2 * var(--s));
+  font-weight: 650;
+}
+.plan-legende > span { display: inline-flex; gap: calc(.35 * var(--s)); align-items: center; }
+.plan-legende i { width: calc(2.1 * var(--s)); height: calc(.35 * var(--s)); display: inline-block; border-radius: 999px; }
+.legende-ralenti i { background: var(--rouge); }
+.legende-interrompu i { background: repeating-linear-gradient(90deg, var(--rouge) 0 7px, transparent 7px 12px); }
+.legende-fermee i { width: calc(.9 * var(--s)); height: calc(.9 * var(--s)); border: 2px solid var(--rouge); background: linear-gradient(135deg,transparent 42%,var(--rouge) 42% 58%,transparent 58%); }
+#approche-info { color: var(--jaune); }
+.segment-etat {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  right: auto;
+  width: 100%;
+  top: var(--axe);
+  height: calc(.78 * var(--s));
+  transform: translateY(-50%);
+}
+.segment-etat.ralenti { background: var(--rouge); }
+.segment-etat.interrompu {
+  background: repeating-linear-gradient(90deg,var(--rouge) 0 calc(.8 * var(--s)),var(--surface) calc(.8 * var(--s)) calc(1.2 * var(--s)));
+}
+.station.arret-ralenti .rond { border-color: var(--rouge); }
+.station.arret-ralenti .nom { color: var(--rouge); }
+.station.non-desservie .rond { border-color: var(--rouge); }
+.station.non-desservie .nom { color: #ff9a9a; text-decoration: line-through; }
+.station.non-desservie .rond::before {
+  content: "";
+  position: absolute;
+  width: 76%;
+  height: calc(.24 * var(--s));
+  background: var(--rouge);
+  transform: rotate(-45deg);
+  z-index: 1;
+}
+.temps-trajet {
+  color: var(--texte);
+  line-height: 1.12;
+  font-size: calc(2.15 * var(--s));
+  font-weight: 800;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.trains-segment {
+  position: absolute;
+  left: 50%;
+  top: var(--axe);
+  width: 100%;
+  height: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+.train-estime {
+  position: absolute;
+  left: var(--position);
+  top: 0;
+  transform: translate(-50%,-50%);
+  width: calc(1.95 * var(--s));
+  height: calc(1.5 * var(--s));
+  background: #fafbff;
+  border: calc(.12 * var(--s)) solid #233d73;
+  border-radius: calc(.35 * var(--s));
+  box-shadow: 0 0 0 calc(.15 * var(--s)) #121721;
+}
+.train-estime::before {
+  content: "";
+  position: absolute;
+  inset: 14% 12% 45%;
+  background: #233d73;
+  border-radius: 2px;
+}
+.train-estime::after {
+  content: "";
+  position: absolute;
+  inset: 66% 13% 13%;
+  background: radial-gradient(circle at 20% 50%, #233d73 0 12%, transparent 14%),radial-gradient(circle at 80% 50%, #233d73 0 12%, transparent 14%);
 }
 
-.line-icons .rer {
-  border: 2px solid #28617d;
-  border-radius: 5px;
-  color: #28617d;
-  font-size: 10px;
+
+/* V9 — le voyageur voit le temps restant jusqu'à chaque destination.
+   Jaune = attente du métro ; blanc = temps total ; rouge = trafic perturbé. */
+.plan-titres { min-width: 0; }
+.plan-entete h2 { color: var(--texte); font-size: calc(1.85 * var(--u)); }
+#durees-info {
+  color: var(--secondaire);
+  font-size: calc(1.4 * var(--u));
+  font-weight: 650;
+  line-height: 1.25;
+  margin-top: calc(.2 * var(--u));
 }
-
-.line-icons .line-a {
-  background: #d84c50;
-  color: white;
-  border-radius: 5px;
+.temps-trajet.temps-perturbe { color: var(--rouge); }
+.temps-trajet.temps-indisponible { color: var(--secondaire); }
+.station.actuelle .temps-trajet { visibility: hidden; }
+.trafic.perturbation-ligne {
+  background: #26171d;
+  border-top-color: var(--rouge);
 }
-
-.line-icons .line-m {
-  border: 2px solid #28617d;
-  color: #28617d;
-}
-
-.line-icons .line-1 {
-  background: #f3c96b;
-  color: #171717;
-}
-
-.line-icons .line-6 {
-  background: #58b58c;
-  color: white;
-}
-
-.line-icons .line-5 {
-  background: #e87949;
-  color: white;
-}
-
-.line-icons .line-7 {
-  background: #d9919a;
-  color: #171717;
-}
-
-.traffic-message {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  padding: 5px 25px;
-}
-
-.info-icon {
-  width: 31px;
-  height: 31px;
-  min-width: 31px;
-  border: 3px solid #cf6666;
-  color: #cf6666;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: bold;
-  font-size: 20px;
-}
-
-.traffic-message p {
-  font-size: clamp(15px, 1.8vw, 21px);
-  line-height: 1.4;
-  font-weight: bold;
-}
-
-@media (max-width: 600px) {
-  body {
-    padding: 12px;
-  }
-
-  .boards {
-    gap: 30px;
-  }
-
-  .header {
-    min-height: 80px;
-    padding: 10px;
-  }
-
-  .identity {
-    gap: 8px;
-  }
-
-  .metro-logo,
-  .line-logo {
-    width: 43px;
-    height: 43px;
-    font-size: 31px;
-  }
-
-  .header h1 {
-    font-size: 18px;
-  }
-
-  .departures {
-    min-height: 190px;
-    padding: 15px 5px;
-  }
-
-  .departure {
-    min-height: 145px;
-  }
-
-  .time-value strong {
-    font-size: 70px;
-  }
-
-  .traffic {
-    padding: 10px;
-  }
-
-  .traffic-content {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-
-  .traffic-status {
-    border-right: none;
-    border-bottom: 1px solid #aaa;
-    padding: 0 0 10px;
-  }
-
-  .traffic-message {
-    padding: 5px 0;
-  }
-}
+.trafic.perturbation-ligne .trafic-titre,
+.trafic.perturbation-ligne .trafic-texte,
+.trafic.perturbation-ligne .trafic-page { color: var(--rouge); }

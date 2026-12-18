@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Écran 4 – La station</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/station.css">
+  <link rel="stylesheet" href="/theme-mixte.css">
+</head>
+<body data-ecran="4">
+  <main class="ecran ecran-station">
+    <header class="entete station-entete">
+      <div class="identite">
+        <div class="metro"><span>M</span></div>
+        <div class="numero"><span id="numero">—</span></div>
+        <div class="destination">
+          <span class="libelle">Station</span>
+          <h1 id="nom-station">Chargement…</h1>
+        </div>
+      </div>
+      <div class="bloc sens-station">
+        <span class="libelle">Direction du quai</span>
+        <strong class="valeur" id="direction">—</strong>
+      </div>
+      <div class="bloc horloge">
+        <span class="libelle">Heure</span>
+        <time class="valeur" id="heure">--:--</time>
+      </div>
+    </header>
+
+    <section class="station-contenu" aria-label="Informations de la station">
+      <section class="panneau panneau-correspondances" aria-labelledby="titre-correspondances">
+        <h2 class="titre-panneau" id="titre-correspondances">
+          <svg class="icone-panneau" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h15m-4-4 4 4-4 4M20 17H5m4-4-4 4 4 4"/></svg>
+          Correspondances
+        </h2>
+        <p class="sous-titre-panneau">Prochains départs aux quais de correspondance</p>
+        <div class="vue-correspondances" id="vue-departs">
+          <div class="contenu-panneau departs-liste" id="departs-liste"></div>
+          <p id="departs-etat" class="etat-panneau" role="status">Chargement…</p>
+          <div id="departs-pages" class="pagination-station" hidden>
+            <button type="button" id="departs-precedent" aria-label="Départs précédents">‹</button>
+            <span id="departs-page" aria-live="polite"></span>
+            <button type="button" id="departs-suivant" aria-label="Départs suivants">›</button>
+          </div>
+        </div>
+      </section>
+      <section class="panneau panneau-sorties" aria-labelledby="titre-sorties">
+        <h2 class="titre-panneau" id="titre-sorties">
+          <svg class="icone-panneau" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3H4v18h6M10 12h10m-4-4 4 4-4 4"/></svg>
+          Sorties
+        </h2>
+        <p class="sous-titre-panneau" id="sorties-legende" hidden>Ascenseurs : ✓ Disponible · × Hors service</p>
+        <ul class="sorties-liste contenu-panneau" id="sorties-liste"></ul>
+        <p id="sorties-etat" class="etat-panneau" role="status">Chargement…</p>
+        <div id="sorties-pages" class="pagination-station" hidden>
+          <button type="button" id="sorties-precedent" aria-label="Sorties précédentes">‹</button>
+          <span id="sorties-page" aria-live="polite"></span>
+          <button type="button" id="sorties-suivant" aria-label="Sorties suivantes">›</button>
+        </div>
+      </section>
+    </section>
+    <section class="trafic" id="trafic" aria-label="Informations trafic">
+      <h2 class="trafic-titre">
+        <svg class="icone trafic-normal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+        <svg class="icone trafic-alerte" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 2.5 18a2 2 0 0 0 1.8 3h15.4a2 2 0 0 0 1.8-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 4h.01"/></svg>
+        <span id="trafic-statut">Info trafic</span>
+      </h2>
+      <p class="trafic-texte" aria-live="polite"><span id="trafic-texte">Chargement…</span></p>
+      <span class="trafic-page" id="trafic-page" aria-hidden="true"></span>
+    </section>
+    <nav id="navigation" class="navigation" aria-label="Écrans et configuration">
+      <div class="onglets">
+        <a id="lien-plan" href="/">Plan de la ligne</a>
+        <a id="lien-station" href="/ecran4" aria-current="page">Station</a>
+      </div>
+      <form id="configuration" class="configuration">
+        <label for="choix-station">Station</label>
+        <select id="choix-station" name="station" disabled><option>Chargement…</option></select>
+        <label for="choix-direction">Direction</label>
+        <select id="choix-direction" name="direction" disabled><option>Chargement…</option></select>
+        <button id="appliquer" type="submit" disabled>Appliquer</button>
+        <span id="etat-navigation" role="status"></span>
+      </form>
+    </nav>
+    <footer>Projet étudiant HETIC, non affilié à la RATP ni à Île-de-France Mobilités · Sorties et ascenseurs du pôle : référentiels IDFM · Les ascenseurs ne garantissent pas un trajet accessible</footer>
+  </main>
+  <script src="/commun.js"></script>
+  <script src="/station.js"></script>
+  <script src="/navigation.js"></script>
+</body>
+</html>

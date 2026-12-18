@@ -1,14 +1,18 @@
 {
-  "name": "metro-ligne-2",
+  "name": "sprint2",
   "version": "1.0.0",
-  "description": "Affichage temps reel metro ligne 2",
+  "description": "Projet HETIC : écrans 3 et 4, ligne 2, thème mixte, données PRIM et IDFM.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "node --watch server.js"
+    "test": "node tests/test-integration.cjs && node tests/test-interface.cjs"
   },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
   "dependencies": {
-    "dotenv": "^16.6.1",
-    "express": "^4.22.3"
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0"
   }
 }
